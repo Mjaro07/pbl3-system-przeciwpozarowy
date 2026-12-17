@@ -1,38 +1,4 @@
-"""Węzeł na Raspberry Pi: czyta czujniki i wysyła pomiary na serwer w domu (przez internet).
-
-Uruchomienie:  python3 wysylacz.py                          (ustawienia w konfiguracja.json obok)
-               python3 wysylacz.py konfiguracja_pi_zero.json  (Pi Zero W: prawdziwe czujniki)
-               python3 wysylacz.py konfiguracja_pi4.json      (Pi 4: czujniki symulowane)
-
-Pola pliku konfiguracji:
-  serwer       adres serwera, np. http://100.x.y.z:5000/dane (Tailscale)
-  klucz        ten sam co PBL3_KLUCZ na serwerze ("" = bez klucza; przy https niepotrzebny)
-  mTLS (szyfrowanie + certyfikaty, gdy "serwer" zaczyna się od https://, np. https://<IP_Pi_Alicji>:5443/dane):
-  tls_ca       certyfikat naszego CA, np. "../tls/certy/ca.crt"
-  tls_cert     certyfikat tego węzła, np. "../tls/certy/pizero.crt"
-  tls_klucz    klucz prywatny tego węzła, np. "../tls/certy/pizero.key"
-  tls_nazwa_serwera  nazwa w certyfikacie odbiorcy: "alicja" (agregator) albo "serwer" (wprost na VM)
-  id           nazwa tego węzła
-  pomieszczenie  nazwa pomieszczenia; serwer łączy (fuzja) sygnały z jednego pomieszczenia
-  czujniki     lista, np. ["pms7003", "ky026", "pir", "bme280"] albo ["symulacja"]
-               (stare pole "czujnik" z jedną nazwą nadal działa):
-               "pms7003"   -> pył PM1/PM2.5/PM10 na UART (port_pms, domyślnie /dev/serial0)
-               "ky026"     -> płomień, wyjście DO na plomien_gpio (domyślnie 27)
-               "pir"       -> ruch HC-SR501 na pir_gpio (domyślnie 23)
-               "bme280"    -> BME280/BMP280 na I2C (piny 1,3,5,9)
-               "ccs811"    -> CJMCU-811: TVOC i eCO2 na tej samej magistrali I2C (WAK do GND!)
-               "symulacja" -> realistyczne wartości wszystkich powyższych + scenariusz pożaru
-                              (plik_pozaru, domyślnie /tmp/pbl3_pozar; patrz pozar.sh)
-               "gpio"      -> HC-SR04 na GPIO (Trig GPIO23, Echo GPIO24 przez dzielnik!)
-               "serial"    -> Arduino z czujnik_odleglosci_uno.ino na USB (port_serial)
-  okres_s      co ile sekund pomiar
-  przycisk_gpio  (opcjonalnie) GPIO przycisku, np. 17: wciśnięcie = natychmiastowy alarm ręczny
-  buzzer_gpio    (opcjonalnie) GPIO buzzera, np. 18: piszczy, gdy SERWER odpowie, że jest alarm
-                 (a gdy serwer nieosiągalny, a czujnik widzi płomień: alarm lokalny)
-
-Gdy nie ma internetu (zmiana WiFi, brak zasięgu), pomiary czekają w pliku bufor.jsonl
-i są dosyłane po kolei, jak tylko serwer znów odpowiada. Nic nie ginie po restarcie Pi.
-"""
+"""Węzeł na Raspberry Pi: czyta czujniki i wysyła pomiary na serwer w domu (przez internet)."""
 import json
 import os
 import random
@@ -50,7 +16,6 @@ KATALOG = os.path.dirname(os.path.abspath(__file__))
 PLIK_KONF = os.path.join(KATALOG, sys.argv[1] if len(sys.argv) > 1 else "konfiguracja.json")
 with open(PLIK_KONF) as f:
     KONF = json.load(f)
-# osobny bufor i licznik seq dla każdego pliku konfiguracji
 NAZWA = os.path.splitext(os.path.basename(PLIK_KONF))[0]
 PLIK_BUFORA = os.path.join(KATALOG, "bufor.jsonl" if NAZWA == "konfiguracja" else f"bufor_{NAZWA}.jsonl")
 PLIK_SEQ = os.path.join(KATALOG, "seq.txt" if NAZWA == "konfiguracja" else f"seq_{NAZWA}.txt")
@@ -65,9 +30,9 @@ if KONF["serwer"].startswith("https://"):
     TLS = tls_pbl3.kontekst_klienta(_sciezka(KONF["tls_cert"]), _sciezka(KONF["tls_klucz"]),
                                     _sciezka(KONF["tls_ca"]))
 
-po_odczycie = []                # funkcje wołane z kompletem odczytów (kompensacja CCS811)
-zdarzenie = threading.Event()   # ustawiane przez płomień: wyślij pomiar od razu, nie czekaj okres_s
-odpowiedz_serwera = {}          # ostatnia odpowiedź serwera, np. {"ok": true, "alarm": false}
+po_odczycie = []
+zdarzenie = threading.Event()
+odpowiedz_serwera = {}
 
 
 def przygotuj_jeden(rodzaj):
@@ -82,7 +47,7 @@ def przygotuj_jeden(rodzaj):
         return czujniki.BME280Czujnik(os.path.join(KATALOG, "..", "czujnik_bme_przycisk_pi")).odczyt
     if rodzaj == "ccs811":
         ccs = czujniki.CCS811()
-        po_odczycie.append(ccs.kompensuj)  # temperatura i wilgotność z BME280 -> CCS811
+        po_odczycie.append(ccs.kompensuj)
         return ccs.odczyt
     if rodzaj == "symulacja":
         return czujniki.Symulacja(KONF.get("plik_pozaru", "/tmp/pbl3_pozar")).odczyt
@@ -101,7 +66,7 @@ def przygotuj_jeden(rodzaj):
             except json.JSONDecodeError:
                 return None
             dane.pop("id", None)
-            dane.pop("seq", None)  # numer nadaje Pi, żeby był ciągły także po restarcie Arduino
+            dane.pop("seq", None)
             return dane
         return odczyt
     if rodzaj == "losowy":
@@ -112,14 +77,13 @@ def przygotuj_jeden(rodzaj):
 def przygotuj_czujniki():
     rodzaje = KONF.get("czujniki") or KONF.get("czujnik", "losowy")
     if isinstance(rodzaje, str):
-        # stara konfiguracja "czujnik": "symulacja" = losowa odległość (test łączności)
         rodzaje = ["losowy" if rodzaje == "symulacja" else rodzaje]
     odczyty = []
     for r in rodzaje:
         try:
             odczyty.append(przygotuj_jeden(r))
             print(f"czujnik {r}: OK")
-        except Exception as e:  # jeden zepsuty czujnik nie zatrzymuje reszty
+        except Exception as e:
             print(f"czujnik {r}: BŁĄD ({e}), pomijam")
 
     def odczyt():
@@ -194,7 +158,7 @@ def przygotuj_przycisk():
         byl = bool(wcisniety)
         wcisniety.clear()
         return byl
-    przycisk_ref.append(przycisk)  # trzymamy referencję, żeby obiekt nie zniknął
+    przycisk_ref.append(przycisk)
     return sprawdz
 
 
@@ -240,7 +204,6 @@ def main():
             if polaczony:
                 print("wysłano", pomiar, "| alarm na serwerze:", odpowiedz_serwera.get("alarm", "?"))
             if buzzer:
-                # alarm wystawia serwer (węzeł centralny); lokalnie tylko gdy serwer nieosiągalny
                 buzzer.ustaw(bool(odpowiedz_serwera.get("alarm")) if polaczony
                              else bool(dane.get("plomien")))
         time.sleep(0.05)

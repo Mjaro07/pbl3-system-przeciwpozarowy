@@ -1,16 +1,4 @@
-"""Czujniki węzłów PBL3 (lekkie: tylko gpiozero, pyserial i smbus2 z apt, bez pip).
-
-Każda klasa ma metodę odczyt() zwracającą słownik z polami do wysłania na serwer.
-Wspólne nazwy pól (takie same na Pi Zero W i Pi 4, żeby serwer liczył fuzję jednakowo):
-  pm1, pm25, pm10   pył [µg/m³]                (PMS7003)
-  plomien           1 = czujnik widzi płomień   (KY-026, wyjście DO)
-  ruch              1 = ktoś się ruszał         (PIR HC-SR501)
-  temp_c, wilgotnosc_proc, cisnienie_hpa        (BME280)
-  tvoc_ppb, eco2_ppm                            (CJMCU-811 = CCS811)
-
-Pi Zero W:  PMS7003, KY026, PIR, Buzzer, CCS811 (+ BME280 z ../czujnik_bme_przycisk_pi/bme280.py)
-Pi 4:       Symulacja (te same pola, realistyczne wartości, scenariusz pożaru na żądanie)
-"""
+"""Czujniki węzłów PBL3 (lekkie: tylko gpiozero, pyserial i smbus2 z apt, bez pip)."""
 import math
 import os
 import random
@@ -20,15 +8,10 @@ import time
 
 
 class PMS7003:
-    """Czujnik pyłu Plantower PMS7003 na UART (9600 8N1, tryb aktywny: ramka co ok. 1 s).
-
-    Ramka 32 B: 0x42 0x4D, długość (2 B), 13 słów 16-bit big-endian, suma kontrolna (2 B).
-    Słowa 3..5 to PM1.0 / PM2.5 / PM10 w warunkach atmosferycznych [µg/m³].
-    Czytamy w osobnym wątku, żeby pętla główna (przycisk, płomień) nigdy nie czekała na UART.
-    """
+    """Czujnik pyłu Plantower PMS7003 na UART (9600 8N1, tryb aktywny: ramka co ok. 1 s)."""
 
     def __init__(self, port="/dev/serial0"):
-        import serial  # sudo apt install python3-serial
+        import serial
         self.uart = serial.Serial(port, 9600, timeout=2)
         self.ostatni = {}
         self.czas = 0.0
@@ -50,7 +33,7 @@ class PMS7003:
 
     def odczyt(self):
         if time.time() - self.czas > 10:
-            return {"pm_blad": "brak ramek z PMS7003"}  # kabel TX/RX albo UART wyłączony
+            return {"pm_blad": "brak ramek z PMS7003"}
         return dict(self.ostatni)
 
 
@@ -79,11 +62,7 @@ class _WejscieZatrzask:
 
 
 class KY026(_WejscieZatrzask):
-    """Czujnik płomienia KY-026, wyjście DO (próg ustawia się potencjometrem na module).
-
-    Moduł ma własny rezystor podciągający, więc pull_up=None. Na większości modułów
-    DO = 0 przy płomieniu (aktywny_niski=True); test_czujnikow_zero.py pokaże, jak jest u Was.
-    """
+    """Czujnik płomienia KY-026, wyjście DO (próg ustawia się potencjometrem na module)."""
 
     def __init__(self, gpio=27, aktywny_niski=True, przy_zdarzeniu=None):
         super().__init__(gpio, aktywny_niski, None, "plomien", przy_zdarzeniu)
@@ -97,11 +76,7 @@ class PIR(_WejscieZatrzask):
 
 
 class Buzzer:
-    """Buzzer: sygnał przerywany = alarm.
-
-    aktywny (pasywny=False): sam piszczy po podaniu napięcia, wystarczy stan wysoki/niski;
-    pasywny (pasywny=True):  sam z siebie milczy, trzeba mu podać ton (PWM ok. 2 kHz).
-    """
+    """Buzzer: sygnał przerywany = alarm."""
 
     def __init__(self, gpio=18, aktywny_niski=False, pasywny=False):
         self.pasywny = pasywny
@@ -116,7 +91,7 @@ class Buzzer:
 
     def _pisk_pasywny(self):
         while not self._stop.is_set():
-            self.b.value = 0.5          # wypełnienie 50% = ton 2 kHz
+            self.b.value = 0.5
             if self._stop.wait(0.3):
                 break
             self.b.value = 0
@@ -160,14 +135,7 @@ class BME280Czujnik:
 
 
 class CCS811:
-    """CJMCU-811 = CCS811: lotne związki organiczne TVOC [ppb] i szacowane eCO2 [ppm], I2C 0x5A/0x5B.
-
-    Dym z tlącego się materiału daje szybki wzrost TVOC, często zanim pojawi się płomień.
-    Pin WAK MUSI być zwarty do GND (inaczej układ śpi i nie odpowiada).
-    CCS811 rozciąga zegar I2C (clock stretching), czego sprzętowe I2C Raspberry Pi nie lubi:
-    w /boot/firmware/config.txt ustaw dtparam=i2c_arm_baudrate=10000 (BME280 też działa na 10 kHz).
-    Nowy czujnik: pierwsze 48 h pracy = wygrzewanie; po każdym włączeniu ok. 20 min na ustabilizowanie.
-    """
+    """CJMCU-811 = CCS811: lotne związki organiczne TVOC [ppb] i szacowane eCO2 [ppm], I2C 0x5A/0x5B."""
 
     def __init__(self, adres=None, magistrala=1):
         try:
@@ -176,14 +144,14 @@ class CCS811:
             from smbus import SMBus
         self.bus = SMBus(magistrala)
         self.adres = adres if adres is not None else self._znajdz_adres()
-        if self.bus.read_byte_data(self.adres, 0x20) != 0x81:            # HW_ID
+        if self.bus.read_byte_data(self.adres, 0x20) != 0x81:
             raise RuntimeError(f"pod 0x{self.adres:02x} nie ma CCS811")
-        if not self.bus.read_byte_data(self.adres, 0x00) & 0x10:         # STATUS.APP_VALID
+        if not self.bus.read_byte_data(self.adres, 0x00) & 0x10:
             raise RuntimeError("CCS811 nie ma poprawnego firmware'u")
-        if not self.bus.read_byte_data(self.adres, 0x00) & 0x80:         # FW_MODE: jeszcze bootloader
-            self.bus.write_byte(self.adres, 0xF4)                        # APP_START
+        if not self.bus.read_byte_data(self.adres, 0x00) & 0x80:
+            self.bus.write_byte(self.adres, 0xF4)
             time.sleep(0.1)
-        self.bus.write_byte_data(self.adres, 0x01, 0x10)                 # MEAS_MODE: pomiar co 1 s
+        self.bus.write_byte_data(self.adres, 0x01, 0x10)
         self.ostatni = {}
         print(f"CCS811 pod 0x{self.adres:02x}")
 
@@ -197,12 +165,12 @@ class CCS811:
         raise RuntimeError("nie widzę CCS811 pod 0x5A/0x5B: WAK do GND? I2C 10 kHz?")
 
     def odczyt(self):
-        d = self.bus.read_i2c_block_data(self.adres, 0x02, 6)            # ALG_RESULT_DATA
+        d = self.bus.read_i2c_block_data(self.adres, 0x02, 6)
         status = d[4]
-        if status & 0x01:                                                # błąd
+        if status & 0x01:
             kod = self.bus.read_byte_data(self.adres, 0xE0)
             return {"ccs_blad": f"0x{kod:02x}"}
-        if status & 0x08:                                                # są nowe dane
+        if status & 0x08:
             self.ostatni = {"eco2_ppm": (d[0] << 8) | d[1], "tvoc_ppb": (d[2] << 8) | d[3]}
         return dict(self.ostatni)
 
@@ -213,20 +181,14 @@ class CCS811:
             return
         h_raw, t_raw = round(h * 512), round((t + 25) * 512)
         try:
-            self.bus.write_i2c_block_data(self.adres, 0x05,              # ENV_DATA
+            self.bus.write_i2c_block_data(self.adres, 0x05,
                                           [h_raw >> 8, h_raw & 0xFF, t_raw >> 8, t_raw & 0xFF])
         except OSError:
             pass
 
 
 class Symulacja:
-    """Udaje komplet czujników Pi Zero W (dla Pi 4, które obsługuje tylko kamerę).
-
-    Normalnie: pokój ok. 21-23 °C, wilgotność ok. 40%, PM2.5 kilka-kilkanaście µg/m³,
-    czasem ruch. Gdy istnieje plik PLIK_POZARU (pozar.sh start), rozwija się pożar:
-    po kilku s rośnie dym, po ok. 15 s czujnik widzi płomień, temperatura rośnie ok. 0,4 °C/s.
-    Po usunięciu pliku (pozar.sh stop) wartości wracają powoli do normy.
-    """
+    """Udaje komplet czujników Pi Zero W (dla Pi 4, które obsługuje tylko kamerę)."""
 
     def __init__(self, plik_pozaru="/tmp/pbl3_pozar"):
         self.plik = plik_pozaru
@@ -250,7 +212,6 @@ class Symulacja:
             self.pozar_od = None
             print(">>> SYMULACJA: koniec pożaru, wartości wracają do normy <<<")
 
-        # wartości "spokojne" (dobowe wahanie + szum)
         temp_cel = 22.0 + 0.8 * math.sin((teraz - self.t0) / 600)
         pm_cel = 8 + 4 * math.sin((teraz - self.t0) / 300)
         wilg_cel = 40.0
@@ -258,12 +219,11 @@ class Symulacja:
         plomien = 0
         if self.pozar_od is not None:
             t = teraz - self.pozar_od
-            temp_cel = min(22 + 0.4 * t, 80)          # ok. +24 °C/min
-            pm_cel = min(8 * math.exp(t / 6), 800)    # dym narasta wykładniczo
+            temp_cel = min(22 + 0.4 * t, 80)
+            pm_cel = min(8 * math.exp(t / 6), 800)
             wilg_cel = max(40 - 0.3 * t, 15)
-            tvoc_cel = min(60 * math.exp(t / 5), 6000)  # gazy z tlenia rosną najszybciej
-            plomien = int(t > 15 and random.random() > 0.1)  # płomień migocze
-        # wartości dążą do celu z bezwładnością (jak prawdziwy czujnik)
+            tvoc_cel = min(60 * math.exp(t / 5), 6000)
+            plomien = int(t > 15 and random.random() > 0.1)
         k = 1 - math.exp(-dt / 30)
         self.temp += (temp_cel - self.temp) * (k if self.pozar_od is None else 1)
         self.pm25 += (pm_cel - self.pm25) * (k if self.pozar_od is None else 1)
@@ -281,6 +241,6 @@ class Symulacja:
             "plomien": plomien,
             "ruch": int(random.random() < 0.05),
             "tvoc_ppb": tvoc,
-            "eco2_ppm": 400 + round(tvoc * 0.9),  # CCS811 liczy eCO2 z TVOC, więc idą razem
+            "eco2_ppm": 400 + round(tvoc * 0.9),
             "symulacja": 1,
         }

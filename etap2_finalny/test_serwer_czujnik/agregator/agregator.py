@@ -1,17 +1,4 @@
-"""Agregator na Pi Alicji (bramka): odbiera pomiary od węzłów przez mTLS i przekazuje je na serwer przez mTLS.
-
-Droga danych:  Pi Maćka / Pi Zero W --HTTPS+cert--> Pi Alicji (ten program, port 5443)
-                                    --HTTPS+cert "alicja"--> serwer.py na VM (port 5443)
-Oba odcinki są osobno szyfrowane (TLS 1.3) i oba końce każdego odcinka sprawdzają certyfikaty.
-Pi Alicji dopisuje nagłówek X-Wezel-Cert z nazwą węzła z JEGO certyfikatu (a nie z treści JSON-a),
-więc serwer wie, który węzeł faktycznie nadał pomiar, mimo że połączenie dostaje od Alicji.
-
-Uruchomienie:  python3 agregator.py                       (ustawienia w konfiguracja_agregator.json obok)
-Tylko biblioteka standardowa Pythona. Wymaga ../tls_pbl3.py i certyfikatów alicja.crt/.key + ca.crt.
-
-Gdy serwer jest nieosiągalny, agregator odpowiada węzłowi 502, a węzeł trzyma pomiar w swoim
-buforze (bufor*.jsonl) i dosyła go później, więc nic nie ginie.
-"""
+"""Agregator na Pi Alicji (bramka): odbiera pomiary od węzłów przez mTLS i przekazuje je na serwer przez mTLS."""
 import json
 import os
 import ssl
@@ -21,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 KATALOG = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(KATALOG, ".."))
-import tls_pbl3  # noqa: E402
+import tls_pbl3
 
 PLIK_KONF = os.path.join(KATALOG, sys.argv[1] if len(sys.argv) > 1 else "konfiguracja_agregator.json")
 with open(PLIK_KONF) as f:
@@ -42,7 +29,7 @@ class Obsluga(BaseHTTPRequestHandler):
         if self.path not in ("/dane", "/zdjecie"):
             self.send_error(404)
             return
-        wezel = tls_pbl3.nazwa_z_certyfikatu(self.connection)  # zawsze jest: TLS wymaga certyfikatu
+        wezel = tls_pbl3.nazwa_z_certyfikatu(self.connection)
         tresc = self.rfile.read(int(self.headers.get("Content-Length", 0)))
         naglowki = {"Content-Type": self.headers.get("Content-Type", "application/json"),
                     "X-Wezel-Cert": wezel}
@@ -64,7 +51,7 @@ class Obsluga(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(odp)))
         self.end_headers()
-        self.wfile.write(odp)  # odpowiedź serwera (np. {"alarm": true}) wraca do węzła -> buzzer
+        self.wfile.write(odp)
 
     def log_message(self, *args):
         pass

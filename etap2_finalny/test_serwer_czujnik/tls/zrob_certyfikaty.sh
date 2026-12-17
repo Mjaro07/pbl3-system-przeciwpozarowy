@@ -1,15 +1,4 @@
 #!/usr/bin/env bash
-# Tworzy małe CA projektu PBL3 i certyfikaty dla każdego urządzenia (mTLS).
-# Uruchom RAZ na serwerze (VM serwer-bot):  bash zrob_certyfikaty.sh
-# Wynik w folderze certy/ obok skryptu:
-#   ca.crt            certyfikat CA        -> kopiujesz na KAŻDE urządzenie
-#   ca.key            klucz CA             -> NIGDZIE nie kopiujesz (tylko nim podpisujesz nowe certyfikaty)
-#   serwer.crt/.key   serwer.py na VM      (strona serwera)
-#   alicja.crt/.key   agregator na Pi Alicji (serwer dla węzłów + klient dla serwera)
-#   pi-macka.crt/.key Pi Maćka (wysylacz.py i kamera_ai.py)
-#   pizero.crt/.key   Pi Zero W (wysylacz.py)
-# Dodatkowy węzeł później:  bash zrob_certyfikaty.sh nowy-wezel   (CA zostaje to samo)
-# Klucze: ECDSA P-256 (szybkie także na Pi Zero W). Ważność: CA 10 lat, urządzenia ~2 lata.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p certy
