@@ -1,27 +1,4 @@
-"""Minimalny serwer testowy PBL3: odbiera pomiary od czujników po HTTP.
-
-Uruchomienie:  python serwer.py          (tylko biblioteka standardowa, nic nie trzeba instalować)
-Podgląd:       http://localhost:5000     (tabela odświeża się co 2 s)
-Wysyłka:       POST http://<IP_Pi>:5000/dane  z JSON-em, np.
-               {"id": "czujnik1", "seq": 7, "pomieszczenie": "kuchnia", "temp_c": 23.4, "pm25": 12, "plomien": 0}
-               Odpowiedź: {"ok": true, "alarm": false, "ryzyko": 0.0}  (węzeł steruje wg niej buzzerem)
-Alarm:         wystawia SERWER z fuzji czujników w pomieszczeniu (dym PM2.5 + płomień + temperatura
-               + kamera AI), patrz ocen_pomiar(); "typ": "alarm" (przycisk) = alarm ręczny od razu
-Zdjęcia:       POST /zdjecie  z surowym JPEG-iem w treści i nagłówkiem X-Id (np. z ESP32-CAM);
-               zapisywane w folderze zdjecia/, ostatnie widać na stronie podglądu
-Klucz:         gdy serwer jest dostępny z internetu, ustaw zmienną PBL3_KLUCZ, np.
-               PBL3_KLUCZ=tajne123 python3 serwer.py
-               wtedy przyjmowane są tylko zapytania z nagłówkiem  X-Klucz: tajne123
-               (klucz leci jawnym tekstem, dlatego węzły przechodzą na mTLS, patrz niżej)
-mTLS:          PBL3_TLS_KATALOG=tls/certy python3 serwer.py
-               uruchamia DRUGI port 5443 (PBL3_TLS_PORT) z HTTPS (TLS 1.3), na którym klient MUSI pokazać
-               certyfikat podpisany przez nasze CA (tls/zrob_certyfikaty.sh). Nazwa z certyfikatu (CN)
-               zastępuje klucz i trafia do tabeli (kolumna "kanał"). Pliki: serwer.crt, serwer.key, ca.crt.
-               Przez Pi Alicji (agregator) przychodzi certyfikat "alicja"; wtedy pierwotny węzeł
-               bierzemy z nagłówka X-Wezel-Cert (ufamy mu tylko od przekaźników z PBL3_PRZEKAZNIKI).
-               PBL3_TYLKO_TLS=1: zwykły port 5000 zostaje TYLKO do podglądu w przeglądarce; pomiary po HTTP
-               przyjmuje wyłącznie z 127.0.0.1 (np. kamera_ai.py na tej samej VM).
-"""
+"""Minimalny serwer testowy PBL3: odbiera pomiary od czujników po HTTP."""
 import csv
 import socket
 import json
@@ -35,30 +12,26 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 PORT = int(os.environ.get("PBL3_PORT", 5000))
 KLUCZ = os.environ.get("PBL3_KLUCZ")
 KATALOG = os.path.dirname(os.path.abspath(__file__))
-TLS_KATALOG = os.environ.get("PBL3_TLS_KATALOG")       # np. tls/certy; brak = bez TLS (jak dawniej)
+TLS_KATALOG = os.environ.get("PBL3_TLS_KATALOG")
 TLS_PORT = int(os.environ.get("PBL3_TLS_PORT", 5443))
 TYLKO_TLS = os.environ.get("PBL3_TYLKO_TLS") == "1"
-PRZEKAZNIKI = set(os.environ.get("PBL3_PRZEKAZNIKI", "alicja").split(","))  # CN agregatorów
+PRZEKAZNIKI = set(os.environ.get("PBL3_PRZEKAZNIKI", "alicja").split(","))
 PLIK_CSV = os.path.join(KATALOG, "pomiary.csv")
 KATALOG_ZDJEC = os.path.join(KATALOG, "zdjecia")
 
-ostatnie = []      # ostatnie 50 pomiarów do podglądu
-ostatni_seq = {}   # id czujnika -> ostatni numer sekwencyjny
-utracone = {}      # id czujnika -> liczba brakujących numerów
-zdjecia = {}       # id kamery -> (czas, bajty JPEG) ostatniego zdjęcia
-aktywne_alarmy = {}  # id źródła -> czas pierwszego alarmu; trwa aż ktoś potwierdzi na stronie
+ostatnie = []
+ostatni_seq = {}
+utracone = {}
+zdjecia = {}
+aktywne_alarmy = {}
 
-# ---- Fuzja czujników: alarm wystawia serwer (węzeł centralny) ----
-# Każdy węzeł podaje "pomieszczenie"; serwer łączy świeże (do WAZNOSC_S) sygnały z jednego pomieszczenia.
-# Ryzyko = suma wag sygnałów, które przekroczyły próg. ALARM gdy ryzyko >= PROG_ALARMU,
-# czyli muszą się zgodzić co najmniej dwa różne zjawiska (np. dym + płomień, płomień + szybki wzrost temp.).
 WAZNOSC_S = 30
 PROG_ALARMU = 0.6
 PROG_OSTRZEZENIA = 0.3
-WYCISZENIE_S = 60            # po "Potwierdź" fuzja nie podnosi alarmu ponownie przez 60 s
-sygnaly = {}                 # pomieszczenie -> {nazwa sygnału: (czas, waga, opis)}
-historia_temp = {}           # id węzła -> [(czas, temp)] z ostatnich 90 s (szybkość wzrostu)
-ryzyko_pomieszczen = {}      # pomieszczenie -> (ryzyko, lista opisów) do podglądu
+WYCISZENIE_S = 60
+sygnaly = {}
+historia_temp = {}
+ryzyko_pomieszczen = {}
 wyciszenie_do = 0.0
 
 
@@ -74,7 +47,7 @@ def ocen_pomiar(cid, dane):
         elif pm25 >= 55:
             s["dym"] = (teraz, 0.25, f"dym PM2.5={pm25}")
     tvoc = dane.get("tvoc_ppb")
-    if isinstance(tvoc, (int, float)) and tvoc >= 2000:  # CCS811: dużo lotnych gazów (tlenie, dym)
+    if isinstance(tvoc, (int, float)) and tvoc >= 2000:
         s["gazy"] = (teraz, 0.2, f"gazy TVOC={tvoc} ppb")
     if dane.get("plomien"):
         s["plomien"] = (teraz, 0.35, "czujnik płomienia")
@@ -86,9 +59,9 @@ def ocen_pomiar(cid, dane):
         h.append((teraz, temp))
         h[:] = [(t, v) for t, v in h if teraz - t <= 90]
         wzrost = temp - min(v for t, v in h if teraz - t <= 60)
-        if temp >= 57:  # próg czujki ciepła klasy A1 (PN-EN 54-5: 54-65 °C)
+        if temp >= 57:
             s["temp"] = (teraz, 0.4, f"temperatura {temp} °C")
-        elif wzrost >= 6:  # czujka różniczkowa: szybki wzrost temperatury
+        elif wzrost >= 6:
             s["temp"] = (teraz, 0.3, f"wzrost temp. +{wzrost:.1f} °C/min")
     swieze = {k: v for k, v in s.items() if teraz - v[0] <= WAZNOSC_S}
     sygnaly[pom] = swieze
@@ -163,7 +136,6 @@ odswiez(); setInterval(odswiez, 1000);
 class Obsluga(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/potwierdz":
-            # potwierdzenie z przycisku na stronie (bez klucza, żeby działało z przeglądarki)
             global wyciszenie_do
             print(f"[{datetime.now():%H:%M:%S}] alarm POTWIERDZONY ({', '.join(aktywne_alarmy)})")
             aktywne_alarmy.clear()
@@ -176,7 +148,6 @@ class Obsluga(BaseHTTPRequestHandler):
             return
         cn = nazwa_z_certyfikatu(self.connection)
         if cn:
-            # mTLS: certyfikat sprawdził już TLS (podpis naszego CA), klucz X-Klucz niepotrzebny
             wezel = self.headers.get("X-Wezel-Cert") if cn in PRZEKAZNIKI else None
             self.kanal = f"TLS {wezel} → {cn}" if wezel else f"TLS {cn}"
         else:
@@ -212,7 +183,7 @@ class Obsluga(BaseHTTPRequestHandler):
         print(f"[{wpis['czas']}] {cid} ({wpis['ip']}, {self.kanal}) seq={seq} {dane}")
         if dane.get("typ") == "alarm":
             aktywne_alarmy.setdefault(cid, wpis["czas"])
-            print("\a" + "!" * 50)  # \a = sygnał dźwiękowy terminala
+            print("\a" + "!" * 50)
             print(f"!!! ALARM POŻAROWY od {cid} o {wpis['czas']} !!!")
             print("!" * 50)
         pom, ryzyko, opisy = ocen_pomiar(cid, dane)
@@ -224,7 +195,6 @@ class Obsluga(BaseHTTPRequestHandler):
         elif PROG_OSTRZEZENIA <= ryzyko < PROG_ALARMU:
             print(f"    ostrzeżenie w {pom}: ryzyko {ryzyko} ({' + '.join(opisy)})")
 
-        # odpowiedź mówi węzłowi, czy w budynku jest alarm (węzeł włącza wtedy buzzer)
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
@@ -235,7 +205,6 @@ class Obsluga(BaseHTTPRequestHandler):
         if not jpeg.startswith(b"\xff\xd8"):
             self.send_error(400, "to nie JPEG")
             return
-        # tylko litery/cyfry/_/- w nazwie, bo trafia do nazwy pliku
         cid = "".join(z for z in self.headers.get("X-Id", "kamera") if z.isalnum() or z in "_-") or "kamera"
         teraz = datetime.now()
         zdjecia[cid] = (teraz.strftime("%H:%M:%S"), jpeg)
@@ -271,12 +240,11 @@ class Obsluga(BaseHTTPRequestHandler):
         self.wfile.write(tresc)
 
     def log_message(self, *args):
-        pass  # wyłącza domyślny log każdego zapytania, wypisujemy własny
+        pass
 
 
 class SerwerTLS(ThreadingHTTPServer):
-    """HTTPS z wymaganym certyfikatem klienta. Uzgadnianie TLS robi wątek danego połączenia,
-    więc wolny albo wrogi klient nie blokuje przyjmowania innych."""
+    """HTTPS z wymaganym certyfikatem klienta. Uzgadnianie TLS robi wątek danego połączenia,"""
 
     def __init__(self, adres, obsluga, kontekst):
         super().__init__(adres, obsluga)
@@ -287,7 +255,6 @@ class SerwerTLS(ThreadingHTTPServer):
         try:
             tls = self.kontekst.wrap_socket(request, server_side=True)
         except (ssl.SSLError, OSError) as e:
-            # np. klient bez certyfikatu, certyfikat spoza naszego CA, zwykłe HTTP na port TLS
             print(f"[{datetime.now():%H:%M:%S}] ODRZUCONO połączenie TLS z {client_address[0]}: "
                   f"{getattr(e, 'reason', None) or e}")
             return

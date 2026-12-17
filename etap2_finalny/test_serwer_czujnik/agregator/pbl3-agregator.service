@@ -1,8 +1,3 @@
-# Autostart agregatora na Pi Alicji:
-#   sudo cp pbl3-agregator.service /etc/systemd/system/
-#   sudo systemctl enable --now pbl3-agregator
-#   podgląd logów: journalctl -u pbl3-agregator -f
-# (zmień User i ścieżki, jeśli użytkownik to nie "pi")
 [Unit]
 Description=PBL3 agregator mTLS (Pi Alicji)
 After=network-online.target

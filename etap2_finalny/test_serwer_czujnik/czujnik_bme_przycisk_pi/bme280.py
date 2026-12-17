@@ -1,8 +1,4 @@
-"""Minimalny sterownik BME280 / BMP280 po I2C (bez instalowania bibliotek z pip).
-
-Wymaga smbus2 albo smbus (na Raspberry Pi OS: sudo apt install python3-smbus2).
-Wzory kompensacji z noty katalogowej Bosch BME280, rozdz. 8.1 (wersja zmiennoprzecinkowa).
-"""
+"""Minimalny sterownik BME280 / BMP280 po I2C (bez instalowania bibliotek z pip)."""
 import struct
 import time
 
@@ -28,9 +24,9 @@ class BME280:
             raise RuntimeError(f"Nieznany układ pod 0x{self.adres:02x} (chip id 0x{chip_id:02x})")
         self._wczytaj_kalibracje()
         if self.model == "BME280":
-            self.bus.write_byte_data(self.adres, 0xF2, 0x01)  # wilgotność x1 (przed 0xF4!)
-        self.bus.write_byte_data(self.adres, 0xF5, 0xA0)      # odstęp 1 s, bez filtra
-        self.bus.write_byte_data(self.adres, 0xF4, 0x27)      # temp x1, ciśnienie x1, tryb ciągły
+            self.bus.write_byte_data(self.adres, 0xF2, 0x01)
+        self.bus.write_byte_data(self.adres, 0xF5, 0xA0)
+        self.bus.write_byte_data(self.adres, 0xF4, 0x27)
         time.sleep(0.1)
 
     def _znajdz_adres(self):
@@ -53,7 +49,7 @@ class BME280:
             self.H3 = h[2]
             self.H4 = (h[3] << 4) | (h[4] & 0x0F)
             self.H5 = (h[5] << 4) | (h[4] >> 4)
-            self.H4 -= 4096 if self.H4 > 2047 else 0  # 12-bitowe liczby ze znakiem
+            self.H4 -= 4096 if self.H4 > 2047 else 0
             self.H5 -= 4096 if self.H5 > 2047 else 0
             self.H6 = struct.unpack("<b", bytes([h[6]]))[0]
 
