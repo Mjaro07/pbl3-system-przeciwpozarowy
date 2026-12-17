@@ -1,0 +1,9 @@
+{
+  "serwer": "http://100.66.14.88:5000/dane",
+  "klucz": "tajne123",
+  "id": "pi4_kamera",
+  "pomieszczenie": "salon",
+  "czujniki": ["symulacja"],
+  "plik_pozaru": "/tmp/pbl3_pozar",
+  "okres_s": 2
+}

@@ -1,0 +1,16 @@
+{
+  "serwer": "http://100.66.14.88:5000/dane",
+  "klucz": "tajne123",
+  "id": "pi_zero_czujniki",
+  "pomieszczenie": "kuchnia",
+  "czujniki": ["pms7003", "ky026", "pir", "bme280", "ccs811"],
+  "port_pms": "/dev/serial0",
+  "plomien_gpio": 27,
+  "plomien_aktywny_niski": true,
+  "pir_gpio": 23,
+  "przycisk_gpio": 17,
+  "buzzer_gpio": 18,
+  "buzzer_aktywny_niski": false,
+  "buzzer_pasywny": false,
+  "okres_s": 2
+}

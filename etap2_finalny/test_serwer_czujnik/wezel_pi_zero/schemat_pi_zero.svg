@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1670" font-family="DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1600" height="1670" fill="#fff"/>
+<text x="800.0" y="50" font-size="30" font-weight="bold" text-anchor="middle">Raspberry Pi Zero W: węzeł czujników PBL3 (Pi WYŁĄCZONE)</text>
+<text x="800.0" y="82" font-size="16" fill="#555" text-anchor="middle">PMS7003 (pył) · KY-026 (płomień) · PIR HC-SR501 (ruch) · BME280 · CJMCU-811 (TVOC/eCO2) · buzzer · przycisk</text>
+<text x="750.0" y="1420" font-size="17" font-weight="bold" fill="#1b6b3a" text-anchor="middle">złącze GPIO (40 pinów)</text>
+<rect x="690" y="352" width="120" height="1044" rx="14" fill="#e2ece6"/>
+<rect x="220" y="350" width="250" height="268" rx="10" fill="#6a3d9a" stroke="#222" stroke-width="2"/>
+<text x="295.0" y="491.0" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">BME280</text>
+<polyline fill="none" stroke="#e67300" stroke-width="6" stroke-linejoin="round" points="470,380 720,380"/>
+<rect x="461" y="371" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="386" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">VCC</text>
+<text x="482" y="371" font-size="16" font-weight="bold" fill="#e67300" text-anchor="start">3,3V → pin 1</text>
+<polyline fill="none" stroke="#1f6fd1" stroke-width="6" stroke-linejoin="round" points="470,432 720,432"/>
+<rect x="461" y="423" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="438" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">SDA</text>
+<text x="482" y="423" font-size="16" font-weight="bold" fill="#1f6fd1" text-anchor="start">SDA → pin 3</text>
+<polyline fill="none" stroke="#d4a000" stroke-width="6" stroke-linejoin="round" points="470,484 720,484"/>
+<rect x="461" y="475" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="490" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">SCL</text>
+<text x="482" y="475" font-size="16" font-weight="bold" fill="#d4a000" text-anchor="start">SCL → pin 5</text>
+<polyline fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" points="470,588 720,588"/>
+<rect x="461" y="579" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="594" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">GND</text>
+<text x="482" y="579" font-size="16" font-weight="bold" fill="#222" text-anchor="start">GND → pin 9</text>
+<rect x="220" y="135" width="250" height="200" rx="10" fill="#0e6655" stroke="#222" stroke-width="2"/>
+<text x="295.0" y="235.0" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">CJMCU-811</text>
+<text x="295.0" y="257.0" font-size="13" fill="#eee" text-anchor="middle">CCS811 (TVOC/eCO2)</text>
+<path d="M 470 175 L 691 175 L 691 372 A 8 8 0 0 1 691 388 L 691 424 A 8 8 0 0 1 691 440 L 691 476 A 8 8 0 0 1 691 492 L 691 588" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="691" cy="588" r="7" fill="#222"/>
+<rect x="461" y="166" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="181" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">GND+WAK</text>
+<path d="M 470 215 L 669 215 L 669 372 A 8 8 0 0 1 669 388 L 669 424 A 8 8 0 0 1 669 440 L 669 484" fill="none" stroke="#d4a000" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="669" cy="484" r="7" fill="#d4a000"/>
+<rect x="461" y="206" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="221" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">SCL</text>
+<path d="M 470 255 L 647 255 L 647 372 A 8 8 0 0 1 647 388 L 647 432" fill="none" stroke="#1f6fd1" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="647" cy="432" r="7" fill="#1f6fd1"/>
+<rect x="461" y="246" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="261" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">SDA</text>
+<path d="M 470 295 L 625 295 L 625 380" fill="none" stroke="#e67300" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="625" cy="380" r="7" fill="#e67300"/>
+<rect x="461" y="286" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="301" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">VCC</text>
+<text x="345" y="123" font-size="13" fill="#555" text-anchor="middle">INT, RST, ADD wolne · WAK zwarty z GND</text>
+<text x="700" y="151" font-size="13" font-weight="bold" fill="#555" text-anchor="start">kropka = połączenie (np. ten sam rząd płytki stykowej); łuk = przewody się mijają</text>
+<rect x="40" y="605" width="150" height="70" rx="8" fill="#333"/><circle cx="115" cy="640" r="24" fill="#d62728" stroke="#111" stroke-width="2"/>
+<text x="115" y="595" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">przycisk alarmu</text>
+<polyline fill="none" stroke="#2a9d48" stroke-width="6" stroke-linejoin="round" points="190,640 720,640"/>
+<text x="500" y="631" font-size="16" font-weight="bold" fill="#2a9d48" text-anchor="start">→ pin 11 (GPIO17)</text>
+<polyline fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" points="60,675 60,1368 720,1368"/>
+<text x="80" y="1359" font-size="16" font-weight="bold" fill="#222" text-anchor="start">druga nóżka przycisku (po przekątnej) → pin 39 (GND)</text>
+<rect x="220" y="662" width="250" height="372" rx="10" fill="#b03a2e" stroke="#222" stroke-width="2"/>
+<text x="295.0" y="848.0" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">KY-026</text>
+<text x="295.0" y="870.0" font-size="13" fill="#eee" text-anchor="middle">czujnik płomienia</text>
+<polyline fill="none" stroke="#d62728" stroke-width="6" stroke-linejoin="round" points="470,692 720,692"/>
+<rect x="461" y="683" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="698" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">DO</text>
+<text x="500" y="683" font-size="16" font-weight="bold" fill="#d62728" text-anchor="start">DO → pin 13 (GPIO27)</text>
+<polyline fill="none" stroke="#e67300" stroke-width="6" stroke-linejoin="round" points="470,796 720,796"/>
+<rect x="461" y="787" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="802" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">+ / VCC</text>
+<text x="500" y="787" font-size="16" font-weight="bold" fill="#e67300" text-anchor="start">VCC → pin 17 (3,3V)</text>
+<polyline fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" points="470,1004 720,1004"/>
+<rect x="461" y="995" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="454" y="1010" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">G / GND</text>
+<text x="500" y="995" font-size="16" font-weight="bold" fill="#222" text-anchor="start">GND → pin 25</text>
+<text x="345" y="1064" font-size="13" fill="#555" text-anchor="middle">AO zostaje niepodłączone;</text>
+<text x="345" y="1082" font-size="13" fill="#555" text-anchor="middle">próg = potencjometr na module</text>
+<rect x="1110" y="408" width="260" height="204" rx="10" fill="#2c3e50" stroke="#222" stroke-width="2"/>
+<text x="1281.6" y="510.0" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">PMS7003</text>
+<text x="1281.6" y="532.0" font-size="13" fill="#eee" text-anchor="middle">czujnik pyłu (UART)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="6" stroke-linejoin="round" points="780,432 1110,432"/>
+<rect x="1101" y="423" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="438" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">VCC 5V</text>
+<text x="820" y="423" font-size="16" font-weight="bold" fill="#d62728" text-anchor="start">5V ← pin 4</text>
+<polyline fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" points="780,484 1110,484"/>
+<rect x="1101" y="475" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="490" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">GND</text>
+<text x="820" y="475" font-size="16" font-weight="bold" fill="#222" text-anchor="start">GND ← pin 6</text>
+<polyline fill="none" stroke="#138d90" stroke-width="6" stroke-linejoin="round" points="780,536 1110,536"/>
+<rect x="1101" y="527" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="542" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">RX</text>
+<text x="820" y="527" font-size="16" font-weight="bold" fill="#138d90" text-anchor="start">RX ← pin 8 (TXD)</text>
+<polyline fill="none" stroke="#8e44ad" stroke-width="6" stroke-linejoin="round" points="780,588 1110,588"/>
+<rect x="1101" y="579" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="594" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">TX</text>
+<text x="820" y="579" font-size="16" font-weight="bold" fill="#8e44ad" text-anchor="start">TX → pin 10 (RXD)</text>
+<rect x="1110" y="618" width="260" height="96" rx="10" fill="#444" stroke="#222" stroke-width="2"/>
+<text x="1281.6" y="673.0" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">buzzer</text>
+<polyline fill="none" stroke="#8b5a2b" stroke-width="6" stroke-linejoin="round" points="780,640 1110,640"/>
+<rect x="1101" y="631" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="646" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">+</text>
+<text x="820" y="631" font-size="16" font-weight="bold" fill="#8b5a2b" text-anchor="start">+ ← pin 12 (GPIO18)</text>
+<polyline fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" points="780,692 1110,692"/>
+<rect x="1101" y="683" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="698" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">−</text>
+<text x="820" y="683" font-size="16" font-weight="bold" fill="#222" text-anchor="start">− ← pin 14 (GND)</text>
+<rect x="1110" y="722" width="260" height="148" rx="10" fill="#1d6f42" stroke="#222" stroke-width="2"/>
+<text x="1219.2" y="796.0" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">PIR HC-SR501</text>
+<text x="1219.2" y="818.0" font-size="13" fill="#eee" text-anchor="middle">czujnik ruchu</text>
+<polyline fill="none" stroke="#2a9d48" stroke-width="6" stroke-linejoin="round" points="780,744 1110,744"/>
+<rect x="1101" y="735" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="750" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">OUT</text>
+<text x="820" y="735" font-size="16" font-weight="bold" fill="#2a9d48" text-anchor="start">OUT → pin 16 (GPIO23)</text>
+<polyline fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" points="780,848 1110,848"/>
+<rect x="1101" y="839" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1126" y="854" font-size="15" font-weight="bold" fill="#fff" text-anchor="start">GND</text>
+<text x="820" y="839" font-size="16" font-weight="bold" fill="#222" text-anchor="start">GND ← pin 20</text>
+<polyline fill="none" stroke="#d62728" stroke-width="6" stroke-linejoin="round" points="780,380 810,380 810,330 1450,330 1450,796 1370,796"/>
+<rect x="1361" y="787" width="18" height="18" fill="#ddd" stroke="#555"/>
+<text x="1354" y="802" font-size="15" font-weight="bold" fill="#fff" text-anchor="end">VCC</text>
+<text x="1440" y="321" font-size="16" font-weight="bold" fill="#d62728" text-anchor="end">5V ← pin 2 (zasilanie PIR)</text>
+<rect x="703" y="363" width="34" height="34" rx="4" fill="#e67300" stroke="#555"/>
+<text x="720" y="385" font-size="13" fill="#fff" text-anchor="middle">1</text>
+<circle cx="780" cy="380" r="17" fill="#d62728" stroke="#555"/>
+<text x="780" y="385" font-size="13" fill="#fff" text-anchor="middle">2</text>
+<circle cx="720" cy="432" r="17" fill="#1f6fd1" stroke="#555"/>
+<text x="720" y="437" font-size="13" fill="#fff" text-anchor="middle">3</text>
+<circle cx="780" cy="432" r="17" fill="#d62728" stroke="#555"/>
+<text x="780" y="437" font-size="13" fill="#fff" text-anchor="middle">4</text>
+<circle cx="720" cy="484" r="17" fill="#d4a000" stroke="#555"/>
+<text x="720" y="489" font-size="13" fill="#fff" text-anchor="middle">5</text>
+<circle cx="780" cy="484" r="17" fill="#222" stroke="#555"/>
+<text x="780" y="489" font-size="13" fill="#fff" text-anchor="middle">6</text>
+<circle cx="720" cy="536" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="541" font-size="13" fill="#333" text-anchor="middle">7</text>
+<circle cx="780" cy="536" r="17" fill="#138d90" stroke="#555"/>
+<text x="780" y="541" font-size="13" fill="#fff" text-anchor="middle">8</text>
+<circle cx="720" cy="588" r="17" fill="#222" stroke="#555"/>
+<text x="720" y="593" font-size="13" fill="#fff" text-anchor="middle">9</text>
+<circle cx="780" cy="588" r="17" fill="#8e44ad" stroke="#555"/>
+<text x="780" y="593" font-size="13" fill="#fff" text-anchor="middle">10</text>
+<circle cx="720" cy="640" r="17" fill="#2a9d48" stroke="#555"/>
+<text x="720" y="645" font-size="13" fill="#fff" text-anchor="middle">11</text>
+<circle cx="780" cy="640" r="17" fill="#8b5a2b" stroke="#555"/>
+<text x="780" y="645" font-size="13" fill="#fff" text-anchor="middle">12</text>
+<circle cx="720" cy="692" r="17" fill="#d62728" stroke="#555"/>
+<text x="720" y="697" font-size="13" fill="#fff" text-anchor="middle">13</text>
+<circle cx="780" cy="692" r="17" fill="#222" stroke="#555"/>
+<text x="780" y="697" font-size="13" fill="#fff" text-anchor="middle">14</text>
+<circle cx="720" cy="744" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="749" font-size="13" fill="#333" text-anchor="middle">15</text>
+<circle cx="780" cy="744" r="17" fill="#2a9d48" stroke="#555"/>
+<text x="780" y="749" font-size="13" fill="#fff" text-anchor="middle">16</text>
+<circle cx="720" cy="796" r="17" fill="#e67300" stroke="#555"/>
+<text x="720" y="801" font-size="13" fill="#fff" text-anchor="middle">17</text>
+<circle cx="780" cy="796" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="801" font-size="13" fill="#333" text-anchor="middle">18</text>
+<circle cx="720" cy="848" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="853" font-size="13" fill="#333" text-anchor="middle">19</text>
+<circle cx="780" cy="848" r="17" fill="#222" stroke="#555"/>
+<text x="780" y="853" font-size="13" fill="#fff" text-anchor="middle">20</text>
+<circle cx="720" cy="900" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="905" font-size="13" fill="#333" text-anchor="middle">21</text>
+<circle cx="780" cy="900" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="905" font-size="13" fill="#333" text-anchor="middle">22</text>
+<circle cx="720" cy="952" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="957" font-size="13" fill="#333" text-anchor="middle">23</text>
+<circle cx="780" cy="952" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="957" font-size="13" fill="#333" text-anchor="middle">24</text>
+<circle cx="720" cy="1004" r="17" fill="#222" stroke="#555"/>
+<text x="720" y="1009" font-size="13" fill="#fff" text-anchor="middle">25</text>
+<circle cx="780" cy="1004" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1009" font-size="13" fill="#333" text-anchor="middle">26</text>
+<circle cx="720" cy="1056" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="1061" font-size="13" fill="#333" text-anchor="middle">27</text>
+<circle cx="780" cy="1056" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1061" font-size="13" fill="#333" text-anchor="middle">28</text>
+<circle cx="720" cy="1108" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="1113" font-size="13" fill="#333" text-anchor="middle">29</text>
+<circle cx="780" cy="1108" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1113" font-size="13" fill="#333" text-anchor="middle">30</text>
+<circle cx="720" cy="1160" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="1165" font-size="13" fill="#333" text-anchor="middle">31</text>
+<circle cx="780" cy="1160" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1165" font-size="13" fill="#333" text-anchor="middle">32</text>
+<circle cx="720" cy="1212" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="1217" font-size="13" fill="#333" text-anchor="middle">33</text>
+<circle cx="780" cy="1212" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1217" font-size="13" fill="#333" text-anchor="middle">34</text>
+<circle cx="720" cy="1264" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="1269" font-size="13" fill="#333" text-anchor="middle">35</text>
+<circle cx="780" cy="1264" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1269" font-size="13" fill="#333" text-anchor="middle">36</text>
+<circle cx="720" cy="1316" r="17" fill="#ccc" stroke="#555"/>
+<text x="720" y="1321" font-size="13" fill="#333" text-anchor="middle">37</text>
+<circle cx="780" cy="1316" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1321" font-size="13" fill="#333" text-anchor="middle">38</text>
+<circle cx="720" cy="1368" r="17" fill="#222" stroke="#555"/>
+<text x="720" y="1373" font-size="13" fill="#fff" text-anchor="middle">39</text>
+<circle cx="780" cy="1368" r="17" fill="#ccc" stroke="#555"/>
+<text x="780" y="1373" font-size="13" fill="#333" text-anchor="middle">40</text>
+<text x="750.0" y="1442" font-size="14" fill="#555" text-anchor="middle">pin 1 = kwadratowy, w rogu</text>
+<text x="750.0" y="1460" font-size="14" fill="#555" text-anchor="middle">przy gnieździe karty SD</text>
+<text x="800.0" y="1503" font-size="15" fill="#444" text-anchor="middle">PMS7003: TX/RX krzyżowo (TX czujnika → pin 10 RXD). Zasilanie 5V, logika 3,3V: bez dzielnika. SET i RESET wolne.</text>
+<text x="800.0" y="1527" font-size="15" fill="#444" text-anchor="middle">Wtyczka PMS7003 ma 10 pinów (VCC×2, GND×2, RESET, NC, RX, NC, TX, SET): wystarczy po jednym VCC i GND.</text>
+<text x="800.0" y="1551" font-size="15" fill="#444" text-anchor="middle">KY-026 zasilany z 3,3V (nie 5V!), wtedy DO daje bezpieczne 3,3V. PIR: zworka w pozycji H, potencjometr czasu na minimum.</text>
+<text x="800.0" y="1575" font-size="15" fill="#444" text-anchor="middle">Buzzer aktywny. Moduł 3-pinowy: VCC → 3,3V (pin 17, razem z KY-026), I/O → pin 12, GND → pin 14.</text>
+<text x="800.0" y="1599" font-size="15" fill="#444" text-anchor="middle">BME280 i przycisk bez zmian (GND przycisku może zostać na pinie 14, buzzer wtedy na GND pin 30).</text>
+<text x="800.0" y="1623" font-size="15" fill="#444" text-anchor="middle">CJMCU-811: WAK → GND (obowiązkowo), zasilanie 3,3V. I2C zwolnij do 10 kHz: dtparam=i2c_arm_baudrate=10000 w config.txt.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NGU3M2U3MS05NDA3LTRkNDgtYWRlYy05Zjg3MGQwNmZiMjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKrSU5CNPdwjF5I0Ot4Q9vsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjYjlhZjU5NS1iMDZkLTRlNDgtYTJmYy0wZDIxMzNmNTJjODJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozglwmFxp6ArLoiACneSxoAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzt33XG9JJmoE2W7V8P6biPhMHIh0N2NPq3ilgGwa8l2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaB50TSN0cHCzvxEZeNgm258AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIG9M4rTynjh/QpeYW5M72qyCnDSdN5iccL5vy1geSy3jZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUjHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY0ZTczZTcxLTk0MDctNGQ0OC1hZGVjLTlmODcwZDA2ZmIyNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk2YmM0N2M5LWFkYWItNDc5Yy04OTY3LTNjOGMwNWVkYzcxOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDO3fdcb0kmagTZbtXw/puI+EwciHQ3Y0+reKWAbBryXaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggx2uj1n2S+paHiKJH3PYG5XtgHeo72WYufqZDaPxlcnWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggMjg/PavnxRw+xwyAFk6s8DIDzWrDlwS6BJbcJSBG92l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP1oqiROxNtbFAMBSpxXgvNnNTcJuE8YlFb3+IxQbGy+R00sS7bXGZuZihhZNBrcZjyZYzMyNWgHZp6V3KO+dRE=</c2pa:manifest></metadata></svg>
